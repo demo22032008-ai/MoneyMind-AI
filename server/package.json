@@ -1,0 +1,35 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate:pg": "prisma generate --config=prisma.postgresql.config.ts",
+    "build": "npm run prisma:generate:pg",
+    "migrate:pg:deploy": "prisma migrate deploy --config=prisma.postgresql.config.ts",
+    "migrate:data:pg": "node scripts/migrate-mysql-to-postgres.js",
+    "verify:data:pg": "node scripts/verify-postgres-migration.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "prisma": "^6.19.0",
+    "supertest": "^7.3.2"
+  }
+}
